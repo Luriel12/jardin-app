@@ -152,8 +152,16 @@
                             @if($client->phone)
                                 <p class="text-sm text-gray-600 mt-0.5" id="listPhone-{{ $client->id }}">📞 <a href="tel:{{ $client->phone }}" class="text-green-600 underline">{{ $client->phone }}</a></p>
                             @endif
-                            <p class="text-xs text-gray-400 mt-1">Último servicio: {{ $client->last_service_date ?? 'Ninguno' }}</p>
+                            <div class="flex justify-between items-center gap-2 mt-1">
+                                <p class="text-xs text-gray-400">
+                                    Último servicio: {{ $client->last_service_date ?? 'Ninguno' }}
+                                </p>
 
+                                <a href="{{ route('report', ['search' => $client->name]) }}"
+                                class="inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-3 py-1 rounded-lg text-xs font-semibold transition shadow-sm shrink-0">
+                                    🧾 Ver facturas
+                                </a>
+                            </div>
                             <div class="flex items-center justify-between border-t pt-3 mt-3">
                                 <div class="flex items-center gap-2">
                                     @if($client->is_active)
@@ -587,7 +595,7 @@
                     addProformaRow('SPECTICIDE', 4, 0.00);
                     addProformaRow('FUNGICIDE', 4, 0.00);
                     addProformaRow('DUMP', 1, 0.00);
-                    document.getElementById('profLaborDesc').value = 'INCLUDES LABOR';
+                    document.getElementById('profLaborDesc').value = 'LANDSCAPING\nZELLE NUMBER 561 452 4422';
                     document.getElementById('profLaborPrice').value = '50.00';
                 }
 

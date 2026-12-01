@@ -128,11 +128,16 @@ class ClientController extends Controller
     {
         $query = \App\Models\ServiceHistory::with('client')->latest('service_date');
 
-        // Filtro por texto (Nombre del cliente o calle)
+        // Filtro directo por ID de cliente (si se envía client_id en la URL)
+        if ($request->filled('client_id')) {
+            $query->where('client_id', $request->input('client_id'));
+        }
+
+        // Filtro por texto (Nombre del cliente, calle o ID del registro)
         if ($request->filled('search')) {
             $search = $request->input('search');
-            $query->where(function($q) use ($search) {
-                $q->whereHas('client', function($clientQuery) use ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->whereHas('client', function ($clientQuery) use ($search) {
                     $clientQuery->where('name', 'like', "%{$search}%")
                                 ->orWhere('street', 'like', "%{$search}%");
                 })->orWhere('id', 'like', "%{$search}%");
